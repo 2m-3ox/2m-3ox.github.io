@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mousab Omer — Full-Stack Developer</title>
+<meta name="description" content="Mousab Omer — full-stack web developer with application security experience, based in Cyberjaya, Malaysia.">
+<meta name="color-scheme" content="dark light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050b09;--bg2:#09140f;--card:#08120e;--card2:#0e1f18;--line:rgba(52,211,153,.17);--tx:#e9fbf4;--mut:#8fb0a4;--ac:#34d399;--ac2:#a7f3d0;--on:#03140d;--teal:#fbbf24;--sans:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+[data-theme=light]{--bg:#f2faf6;--bg2:#e4f3ec;--card:#fff;--card2:#f1faf5;--line:rgba(10,80,60,.15);--tx:#06231a;--mut:#4d6b60;--ac:#047857;--ac2:#10b981;--on:#fff;--teal:#b45309}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{background:var(--bg);color:var(--tx);font:300 17px/1.7 var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased;transition:background .4s,color .4s}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1260px;margin:0 auto;padding:0 28px;position:relative;z-index:2}
+.mono{font-family:var(--mono)}
+#stars{position:fixed;inset:0;z-index:0;pointer-events:none}
+[data-theme=light] #stars{opacity:0}
+.rv{opacity:0;transform:translateY(32px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+section{padding:110px 0 40px;position:relative;z-index:2}
+.sh{display:flex;justify-content:space-between;align-items:center;font:400 12.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);padding-top:26px;border-top:1px solid var(--line);margin-bottom:50px}
+.sh b{font-weight:400;color:var(--ac);margin-right:10px}
+.sh i{font-style:normal;display:inline-flex;align-items:center;gap:8px}
+.sh i::before{content:"";width:8px;height:8px;border-radius:50%;border:1.5px solid var(--mut)}
+h2{font-size:clamp(34px,5vw,60px);font-weight:600;line-height:1.08;letter-spacing:-.03em;margin-bottom:18px}
+h2 em,h1 em{font-style:normal;background:linear-gradient(110deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{color:var(--mut);max-width:620px;font-size:18px;margin-bottom:56px}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:22px;position:relative;overflow:hidden}
+.gl::before{content:"";position:absolute;inset:0;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(52,211,153,.13),transparent 60%);opacity:0;transition:opacity .35s;pointer-events:none}
+.gl:hover::before{opacity:1}
+.gl>*{position:relative}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:12px;font:600 15px var(--sans);border:1px solid var(--line);background:transparent;color:var(--tx);cursor:pointer;transition:transform .2s,box-shadow .25s,background .25s,border-color .25s;will-change:transform}
+.btn:hover{border-color:var(--ac);background:rgba(52,211,153,.08)}
+.btn.pri{background:var(--ac);color:var(--on);border-color:var(--ac);box-shadow:0 8px 30px rgba(52,211,153,.25)}
+.btn.pri:hover{box-shadow:0 12px 40px rgba(52,211,153,.5);background:var(--ac2)}
+.tag{display:inline-block;padding:5px 13px;border-radius:99px;border:1px solid var(--line);font:400 12.5px var(--mono);color:var(--tx);background:rgba(52,211,153,.06)}
+.tag.t{color:var(--teal);border-color:rgba(251,191,36,.3);background:rgba(251,191,36,.07)}
+.prog{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,var(--ac),var(--teal));z-index:300}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas>
+<div class="prog" id="prog"></div>
+
+<style>
+.loader{position:fixed;inset:0;z-index:999;background:#050b09;color:#e9fbf4;display:grid;place-items:center;transition:opacity .7s .1s,visibility .7s .1s}
+.loader.out{opacity:0;visibility:hidden}
+.loader .box{text-align:center}
+.loader .nm{font-size:clamp(36px,8vw,80px);font-weight:600;letter-spacing:-.03em;display:flex;justify-content:center;overflow:hidden;padding-bottom:.12em}
+.loader .nm span{display:inline-block;transform:translateY(115%);animation:up .8s calc(var(--i)*.05s) both cubic-bezier(.2,.8,.2,1)}
+.loader .st{font:400 12px var(--mono);letter-spacing:.2em;color:#34d399;margin-top:6px;animation:bl 1.2s infinite}
+.loader .bar{width:200px;height:2px;margin:22px auto 0;background:rgba(255,255,255,.14);overflow:hidden}
+.loader .bar i{display:block;height:100%;background:#34d399;transform-origin:left;transform:scaleX(0);animation:ld 1.4s .2s forwards cubic-bezier(.6,0,.3,1)}
+@keyframes ld{to{transform:scaleX(1)}}
+@keyframes up{to{transform:none}}
+@keyframes bl{50%{opacity:.3}}
+@media (prefers-reduced-motion:reduce){.loader{display:none}}
+</style>
+<div class="loader" id="loader" aria-hidden="true"><div class="box"><div class="nm" id="lnm"></div><div class="st">INITIALISING PORTFOLIO…</div><div class="bar"><i></i></div></div></div>
+
+<style>
+.nav{position:fixed;top:18px;left:50%;transform:translateX(-50%);width:min(1260px,calc(100% - 32px));z-index:200;display:flex;align-items:center;justify-content:space-between;padding:12px 18px;background:rgba(5,12,10,.72);backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:20px;animation:drop .9s 1.7s both cubic-bezier(.2,.7,.2,1)}
+[data-theme=light] .nav{background:rgba(255,255,255,.8)}
+@keyframes drop{from{opacity:0;transform:translate(-50%,-30px)}}
+.brand{display:flex;align-items:center;gap:13px}
+.logo{width:44px;height:44px;border-radius:12px;background:#fff;color:#03140d;display:grid;place-items:center;font-weight:700;font-size:15px;position:relative}
+.logo::after{content:"";position:absolute;right:-3px;bottom:-3px;width:11px;height:11px;border-radius:3px;background:var(--ac);border:2px solid var(--bg)}
+.brand b{display:block;font-weight:600;font-size:16.5px;line-height:1.2}
+.brand small{font:400 11.5px var(--mono);color:var(--mut);letter-spacing:.04em}
+.links{display:flex;gap:4px}
+.links a{padding:10px 16px;border-radius:11px;font-size:15px;color:var(--mut);transition:.2s}
+.links a:hover{color:var(--tx)}
+.links a.on{background:rgba(52,211,153,.12);color:var(--tx)}
+.nr{display:flex;gap:10px;align-items:center}
+.tg{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--tx);cursor:pointer;display:grid;place-items:center;transition:.2s}
+.tg:hover{border-color:var(--ac)}
+.nr .btn{padding:12px 20px}
+@media(max-width:980px){.links{display:none}}
+@media(max-width:520px){.brand small{display:none}}
+</style>
+<header class="nav" id="nav">
+  <a class="brand" href="#top"><span class="logo">ME</span><span><b>Mousab Omer</b><small>Full-Stack Developer</small></span></a>
+  <nav class="links">
+    <a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#process">Process</a><a href="#contact">Contact</a>
+  </nav>
+  <div class="nr"><button class="tg" id="theme" aria-label="Toggle theme"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button><a class="btn pri" href="#contact">Hire me</a></div>
+</header>
+
+<style>
+#top{min-height:100vh;display:flex;align-items:center;padding:150px 0 90px}
+#top .grid{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:center}
+.avail{display:inline-flex;align-items:center;gap:10px;font:400 13px var(--mono);color:var(--mut);border:1px solid var(--line);padding:8px 16px;border-radius:99px;margin-bottom:28px;background:rgba(52,211,153,.05)}
+.avail i{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 0 rgba(74,222,128,.6);animation:pl 2s infinite}
+@keyframes pl{70%{box-shadow:0 0 0 10px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+.kicker{font:400 14px var(--mono);color:var(--ac);letter-spacing:.14em;text-transform:uppercase;margin-bottom:16px}
+h1{font-size:clamp(42px,7vw,88px);font-weight:700;line-height:1.02;letter-spacing:-.04em;margin-bottom:26px}
+h1 .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.1em}
+h1 .w span{display:inline-block;transform:translateY(115%);animation:up 1s calc(1.9s + var(--i)*.09s) both cubic-bezier(.2,.8,.2,1)}
+.role{font-size:clamp(18px,2.2vw,24px);font-weight:500;margin-bottom:12px;min-height:1.7em}
+.role b{color:var(--ac);font-weight:500}
+.caret{display:inline-block;width:2px;height:1.05em;background:var(--ac);margin-left:3px;vertical-align:-.15em;animation:bl 1s infinite}
+.sub{color:var(--mut);max-width:560px;font-size:18px;margin-bottom:34px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.fig{padding:24px;font:400 13px var(--mono);animation:flt 7s ease-in-out infinite}
+@keyframes flt{50%{transform:translateY(-12px)}}
+.fig .bar{display:flex;justify-content:space-between;color:var(--mut);font-size:11px;letter-spacing:.16em;margin-bottom:18px}
+.fig .bar span:last-child::before{content:"● ";color:#4ade80}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.term{margin-top:20px;background:rgba(0,0,0,.35);border-radius:14px;padding:16px 18px;color:var(--mut);line-height:1.95;border:1px solid var(--line)}
+[data-theme=light] .term{background:rgba(10,80,60,.05)}
+.term b{color:var(--teal);font-weight:400}
+.term span{color:var(--tx)}
+@media(max-width:900px){#top .grid{grid-template-columns:1fr}}
+</style>
+<section id="top"><div class="wrap grid">
+  <div>
+    <div class="avail rv"><i></i>Open for work · Full-time roles · Cyberjaya, Malaysia</div>
+    <div class="kicker rv">Full-stack · Web security · Deployment</div>
+    <h1><span class="w" style="--i:0"><span>Building</span></span> <span class="w" style="--i:1"><span>secure</span></span> <span class="w" style="--i:2"><span><em>web</em></span></span> <span class="w" style="--i:3"><span><em>systems.</em></span></span></h1>
+    <div class="role rv">I'm Mousab — <b id="typed"></b><span class="caret"></span></div>
+    <p class="sub rv">Final-year IT student with hands-on experience in PHP and MySQL applications, application-security fixes, Docker deployment and data pipelines.</p>
+    <div class="cta rv"><a class="btn pri mag" href="#contact">Get in touch →</a><a class="btn mag" href="#projects">View projects</a><a class="btn mag" href="Mousab-Omer-CV.pdf" download>Download CV</a><a class="btn mag" href="https://wa.me/601128377164" target="_blank" rel="noopener">WhatsApp</a></div>
+  </div>
+  <div class="card fig gl rv">
+    <div class="bar"><span>FIG.01 — STACK BLOCK</span><span>ONLINE</span></div>
+    <div class="tags"><span class="tag">PHP 8</span><span class="tag">MySQL</span><span class="tag">JavaScript</span><span class="tag">HTML · CSS</span><span class="tag t">Docker</span><span class="tag t">Apache</span><span class="tag t">Railway</span><span class="tag t">Cloudflare</span><span class="tag">Python</span><span class="tag">Git</span></div>
+    <div class="term"><div><b>$</b> <span>whoami</span></div><div>mousab · full-stack developer</div><div><b>$</b> <span>status</span></div><div>internship complete · seeking full-time job</div><div><b>$</b> <span>focus</span></div><div>web apps + app security<span class="caret"></span></div></div>
+  </div>
+</div></section>
+
+<style>
+.ab{display:grid;grid-template-columns:1.2fr 1fr;gap:20px}
+.quote{padding:40px}
+.quote q{display:block;font-size:clamp(22px,2.6vw,31px);font-weight:600;line-height:1.28;letter-spacing:-.015em;margin-bottom:26px;quotes:"“" "”"}
+.quote q em{font-style:normal;color:var(--ac)}
+.quote p{color:var(--mut);margin-bottom:16px}
+.quote p b{color:var(--tx);font-weight:600}
+.pf{padding:28px;font:400 14px/1.95 var(--mono)}
+.pf .top{display:flex;justify-content:space-between;color:var(--mut);font-size:11.5px;letter-spacing:.14em;margin-bottom:20px}
+.pf .top span:first-child::before{content:"● ";color:#f87171;animation:bl 1.4s infinite}
+.pf .mono-m{height:230px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(52,211,153,.18),rgba(251,191,36,.06));display:grid;place-items:center;position:relative;margin-bottom:20px;overflow:hidden}
+.pf .mono-m::before,.pf .mono-m::after{content:"";position:absolute;width:26px;height:26px;border:2px solid var(--ac)}
+.pf .mono-m::before{top:12px;left:12px;border-right:0;border-bottom:0}
+.pf .mono-m::after{right:12px;bottom:12px;border-left:0;border-top:0}
+.pf .mono-m big{font:700 110px/1 var(--sans);letter-spacing:-.05em;background:linear-gradient(135deg,var(--ac),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
+.pf .mono-m .scan{position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--ac),transparent);animation:scan 3.2s ease-in-out infinite}
+@keyframes scan{0%,100%{top:8%}50%{top:90%}}
+.pf .mono-m .lbl{position:absolute;left:18px;top:50px;background:var(--ac);color:var(--on);padding:2px 10px;border-radius:5px;font-size:12px}
+.k{color:var(--ac)}.s{color:var(--teal)}.n{color:var(--mut)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:20px}
+.st{padding:26px 28px}
+.st b{display:block;font-size:clamp(34px,4vw,48px);font-weight:600;letter-spacing:-.03em;line-height:1.1;color:var(--ac)}
+.st span{font-size:14px;color:var(--mut)}
+@media(max-width:900px){.ab{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
+</style>
+<section id="about"><div class="wrap">
+  <div class="sh rv"><span><b>01</b>About</span><i>Developer · Student</i></div>
+  <h2 class="rv">Engineering across the <em>full web stack</em></h2>
+  <p class="lede rv">From database design and server logic to interface, security and deployment — I build whole systems, then test and harden them.</p>
+  <div class="ab">
+    <div class="card quote gl rv"><q>I care about systems that stay <em>secure and reliable</em> once real users arrive.</q>
+      <p>I'm a final-year <b>Information Technology</b> student at the <b>University of Cyberjaya</b>, completing my degree in 2026 after a four-month industrial internship.</p>
+      <p>My focus is <b>full-stack web development</b> with a growing specialty in <b>application security</b>: PHP and MySQL back ends, responsive front ends, Docker-based deployment and secure-coding practice.</p>
+      <p>Originally from Sudan and based in Cyberjaya. I work comfortably in <b>Arabic</b> (native) and <b>English</b> (professional).</p></div>
+    <div class="card pf gl rv">
+      <div class="top"><span>PROFILE.JSON</span><span>MYT <b id="clk" style="font-weight:400;color:var(--tx)">--:--</b></span></div>
+      <div class="mono-m"><span class="lbl">developer</span><big>M</big><div class="scan"></div></div>
+      <div><span class="n">{</span> <span class="k">"name"</span>: <span class="s">"Mousab Omer"</span>,<br>&nbsp;&nbsp;<span class="k">"degree"</span>: <span class="s">"IT, Univ. of Cyberjaya"</span>,<br>&nbsp;&nbsp;<span class="k">"focus"</span>: <span class="s">"Full-stack + AppSec"</span>,<br>&nbsp;&nbsp;<span class="k">"languages"</span>: [<span class="s">"Arabic"</span>, <span class="s">"English"</span>] <span class="n">}</span></div>
+    </div>
+  </div>
+  <div class="stats rv">
+    <div class="card st gl"><b data-count="38" data-suf="/38">0</b><span>test cases passed on my FYP</span></div>
+    <div class="card st gl"><b data-count="4.22" data-dec="2">0</b><span>/ 5 user satisfaction score</span></div>
+    <div class="card st gl"><b data-count="193">0</b><span>survey respondents</span></div>
+    <div class="card st gl"><b data-count="8000" data-suf="+">0</b><span>records in the dataset I built</span></div>
+  </div>
+</div></section>
+
+<style>
+.tl{position:relative;padding-left:56px}
+.tl::before{content:"";position:absolute;left:17px;top:10px;bottom:0;width:2px;background:var(--line)}
+.tl .line{position:absolute;left:17px;top:10px;width:2px;height:0;background:linear-gradient(var(--ac),var(--teal))}
+.ti{position:relative;margin-bottom:26px;padding:34px 38px}
+.ti::before{content:"";position:absolute;left:-49px;top:40px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:2px solid var(--ac);box-shadow:0 0 0 6px rgba(52,211,153,.14)}
+.ti::after{content:"";position:absolute;left:-43px;top:46px;width:8px;height:8px;border-radius:50%;background:var(--ac);animation:bl 2s infinite}
+.ti .hd{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start;margin-bottom:6px}
+.ti h3{font-size:27px;font-weight:600;letter-spacing:-.02em}
+.ti .when{font:400 13px var(--mono);border:1px solid var(--line);border-radius:99px;padding:6px 16px;color:var(--mut)}
+.ti .co{color:var(--ac);font-weight:500;margin-bottom:20px}
+.ti ul{list-style:none;display:grid;gap:12px;margin-bottom:22px}
+.ti li{padding-left:26px;position:relative;color:var(--mut)}
+.ti li::before{content:"—";position:absolute;left:0;color:var(--ac)}
+.ti li b{color:var(--tx);font-weight:500}
+.ti .tags .tag{border-radius:8px}
+</style>
+<section id="experience"><div class="wrap">
+  <div class="sh rv"><span><b>02</b>Experience</span><i>Industry · Academia</i></div>
+  <h2 class="rv">Where I've <em>worked</em></h2>
+  <p class="lede rv">Industry experience and the education behind it.</p>
+  <div class="tl" id="tl"><div class="line" id="tline"></div>
+    <div class="card ti gl rv">
+      <div class="hd"><h3>Software Development &amp; Security Intern</h3><span class="when">Aug 2026 — Dec 2026</span></div>
+      <div class="co">Cybersphere Solution · Malaysia</div>
+      <ul>
+        <li><b>Strengthened the security</b> of a live health-tracking web platform: safer database queries, proper password storage, output escaping and CSRF protection, reviewed through pull requests.</li>
+        <li><b>Led a full UI/UX redesign</b> across patient, doctor and admin pages — a new brand system and simpler layout, with mockups reviewed by the team lead before build.</li>
+        <li><b>Built a food dataset of 8,000+ records</b> from openly licensed sources, with source and licence tracked on every row, plus a labelled Malaysian food image set.</li>
+        <li><b>Evaluated application-security tooling</b> against OWASP Juice Shop and DVWA and wrote recommendations for the team.</li>
+        <li>Kept a weekly logbook, wrote progress reports and published a weekly LinkedIn series on the internship.</li>
+      </ul>
+      <div class="tags"><span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">AppSec</span><span class="tag">Git &amp; PRs</span><span class="tag">Python</span><span class="tag">UI/UX</span></div>
+    </div>
+    <div class="card ti gl rv">
+      <div class="hd"><h3>Information Technology (Final year)</h3><span class="when">Graduating 2026</span></div>
+      <div class="co">University of Cyberjaya · Cyberjaya, Malaysia</div>
+      <ul>
+        <li>Final-year project <b>Campus Hub</b> — designed, built, tested and deployed; presented at viva and poster showcase.</li>
+        <li>Coursework includes Network Monitoring &amp; Security and Cyberlaw.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.fl{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px}
+.fl button{display:inline-flex;gap:10px;align-items:center;background:rgba(52,211,153,.05);border:1px solid var(--line);color:var(--tx);padding:11px 20px;border-radius:99px;cursor:pointer;font:500 14px var(--sans);transition:.25s}
+.fl button small{font:400 11px var(--mono);color:var(--mut)}
+.fl button:hover{border-color:var(--ac)}
+.fl button.on{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+.fl button.on small{color:var(--bg);opacity:.6}
+.fp{display:grid;grid-template-columns:1fr 1fr;margin-bottom:20px}
+.fp .vis{min-height:380px;background:linear-gradient(135deg,rgba(52,211,153,.14),rgba(251,191,36,.05)),repeating-linear-gradient(0deg,transparent 0 31px,rgba(52,211,153,.06) 31px 32px),repeating-linear-gradient(90deg,transparent 0 31px,rgba(52,211,153,.06) 31px 32px);display:grid;place-items:center;position:relative;border-right:1px solid var(--line);padding:30px}
+.win{width:86%;border-radius:14px;border:1px solid rgba(52,211,153,.35);background:rgba(5,12,10,.85);overflow:hidden;animation:flt 6s ease-in-out infinite}
+[data-theme=light] .win{background:#fff}
+.win .tb{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.win .tb i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.win .bd{padding:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.win .bd div{height:46px;border-radius:9px;background:rgba(52,211,153,.12);border:1px solid var(--line)}
+.win .bd div:first-child{grid-column:span 3;height:68px;background:linear-gradient(90deg,rgba(52,211,153,.5),rgba(251,191,36,.3))}
+.chipf{position:absolute;font:500 13px var(--mono);padding:5px 12px;border-radius:7px;background:var(--ac);color:var(--on);animation:flt 5s ease-in-out infinite}
+.chipf.a{top:34px;left:34px}.chipf.b{bottom:48px;right:34px;background:var(--teal);animation-delay:-2s}
+.fp .bd2{padding:40px}
+.badge{display:inline-block;font:400 12px var(--mono);border:1px solid rgba(52,211,153,.35);color:var(--ac);background:rgba(52,211,153,.08);padding:5px 14px;border-radius:99px;margin-bottom:18px}
+.fp h3,.pc h3{font-size:clamp(24px,2.8vw,34px);font-weight:600;letter-spacing:-.02em;line-height:1.15;margin-bottom:14px}
+.bd2 p,.pc p{color:var(--mut);font-size:16px;margin-bottom:20px}
+.mets{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:22px}
+.mets div{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:rgba(52,211,153,.05)}
+.mets b{display:block;font-size:24px;font-weight:600;line-height:1.2}
+.mets span{font:400 12px var(--mono);color:var(--mut)}
+.pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.pc{padding:32px;display:flex;flex-direction:column;transition:transform .3s,opacity .4s}
+.pc .cat{display:flex;justify-content:space-between;font:400 11.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ac);margin-bottom:16px}
+.pc .cat span:last-child{color:var(--mut)}
+.pc .tags{margin-top:auto}
+.pc ul{list-style:none;margin-bottom:20px;display:grid;gap:7px;font-size:15px;color:var(--mut)}
+.pc li::before{content:"✓ ";color:var(--teal)}
+.hide{display:none!important}
+.wip{font:400 11px var(--mono);background:rgba(250,204,21,.12);color:#facc15;border:1px solid rgba(250,204,21,.3);padding:2px 9px;border-radius:99px;margin-left:8px;letter-spacing:.06em}
+@media(max-width:900px){.fp{grid-template-columns:1fr}.fp .vis{min-height:260px;border-right:0;border-bottom:1px solid var(--line)}.pgrid{grid-template-columns:1fr}}
+</style>
+<section id="projects"><div class="wrap">
+  <div class="sh rv"><span><b>03</b>Projects</span><i id="pcount">05 builds · hands-on</i></div>
+  <h2 class="rv">Selected <em>work</em></h2>
+  <p class="lede rv">Web applications, security work and data projects — built, tested and deployed for real users.</p>
+  <div class="fl rv" id="filters">
+    <button class="on" data-f="all">All <small id="c-all">05</small></button>
+    <button data-f="web">Web apps <small id="c-web">02</small></button>
+    <button data-f="sec">Security <small id="c-sec">03</small></button>
+    <button data-f="data">Data &amp; AI <small id="c-data">02</small></button>
+  </div>
+
+  <article class="card fp gl rv pj" data-c="web sec">
+    <div class="vis"><span class="chipf a">38/38 TESTS ✓</span><div class="win"><div class="tb"><i></i><i></i><i></i></div><div class="bd"><div></div><div></div><div></div><div></div><div></div><div></div></div></div><span class="chipf b">4.22 / 5.0</span></div>
+    <div class="bd2"><span class="badge">Featured · Final-year project</span><h3>Campus Hub — Campus Service Management System</h3>
+      <p>A full-stack system for campus service requests and room booking, with user roles, tracking and an admin side. Designed, built and tested, then deployed on Docker and Railway with a custom domain, and evaluated with real users.</p>
+      <div class="mets"><div><b>38/38</b><span>tests passed</span></div><div><b>4.22</b><span>/5 satisfaction</span></div><div><b>193</b><span>respondents</span></div></div>
+      <div class="tags"><span class="tag">PHP 8</span><span class="tag">MySQL</span><span class="tag">Docker</span><span class="tag">Apache</span><span class="tag">Railway</span><span class="tag">Cloudflare</span></div></div>
+  </article>
+
+  <div class="pgrid">
+    <article class="card pc gl rv pj" data-c="web sec"><div class="cat"><span>Web · Security</span><span>02 / 05</span></div><h3>Security hardening &amp; UI redesign</h3>
+      <p>Improved a live health-tracking web platform during my internship: strengthened its security, then redesigned the whole interface for a more professional, human feel.</p>
+      <ul><li>Secure-coding fixes across authentication and data handling</li><li>Redesigned patient, doctor and admin pages</li><li>Reviewed through pull requests</li></ul>
+      <div class="tags"><span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">OWASP</span><span class="tag">UI/UX</span></div></article>
+    <article class="card pc gl rv pj" data-c="data"><div class="cat"><span>Data engineering</span><span>03 / 05</span></div><h3>Food nutrition dataset</h3>
+      <p>An open-licence nutrition dataset of 8,000+ records with the source and licence tracked on every row, plus a labelled Malaysian food image set with linked metadata.</p>
+      <div class="tags"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">USDA</span><span class="tag">Open Food Facts</span></div></article>
+    <article class="card pc gl rv pj" data-c="sec"><div class="cat"><span>Security research</span><span>04 / 05</span></div><h3>AppSec tool evaluation</h3>
+      <p>Tested application-security tools on deliberately vulnerable apps (OWASP Juice Shop, DVWA) and wrote up where automated fixes can be trusted — and why every one still needs human review.</p>
+      <div class="tags"><span class="tag">OWASP</span><span class="tag">Juice Shop</span><span class="tag">DVWA</span><span class="tag">Reporting</span></div></article>
+    <article class="card pc gl rv pj" data-c="data sec"><div class="cat"><span>AI · Computer vision <span class="wip">IN PROGRESS</span></span><span>05 / 05</span></div><h3>Deepfake &amp; synthetic media detector</h3>
+      <p>A Python detection pipeline trained on the OpenForensics dataset using COCO annotations. Environment setup is done and the data pipeline is under way.</p>
+      <div class="tags"><span class="tag">Python</span><span class="tag">COCO</span><span class="tag">OpenForensics</span></div></article>
+  </div>
+</div></section>
+
+<style>
+.sg{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+.sk{padding:30px;grid-column:span 2}
+.sk.w{grid-column:span 3}
+.sk .id{position:absolute;right:26px;top:24px;font:400 12px var(--mono);color:var(--mut)}
+.sk .ic{width:56px;height:56px;border-radius:15px;border:1px solid var(--line);background:rgba(52,211,153,.08);display:grid;place-items:center;color:var(--ac);margin-bottom:26px}
+.sk h3{font-size:23px;font-weight:600;margin-bottom:8px;letter-spacing:-.01em}
+.sk p{color:var(--mut);font-size:15.5px;margin-bottom:20px}
+.sk .tags .tag{border-radius:10px;padding:7px 14px;font:500 13.5px var(--sans)}
+@media(max-width:900px){.sg{grid-template-columns:1fr}.sk,.sk.w{grid-column:span 1}}
+</style>
+<section id="skills"><div class="wrap">
+  <div class="sh rv"><span><b>04</b>Skills</span><i>Languages · Tools</i></div>
+  <h2 class="rv">The <em>toolkit</em></h2>
+  <p class="lede rv">The languages, frameworks and tools I use to take a system from idea to production.</p>
+  <div class="sg">
+    <div class="card sk w gl rv"><span class="id">S-01</span><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg></div><h3>Front end</h3><p>Responsive interfaces and UI/UX redesign.</p><div class="tags"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span><span class="tag">Responsive design</span><span class="tag">UI/UX</span></div></div>
+    <div class="card sk w gl rv"><span class="id">S-02</span><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></div><h3>Back end &amp; data</h3><p>Server logic, databases and data pipelines.</p><div class="tags"><span class="tag">PHP 8</span><span class="tag">MySQL</span><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Sessions &amp; auth</span></div></div>
+    <div class="card sk gl rv"><span class="id">S-03</span><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Security</h3><p>Secure coding and testing.</p><div class="tags"><span class="tag">SQLi · XSS · CSRF</span><span class="tag">Password hashing</span><span class="tag">OWASP</span><span class="tag">DVWA</span></div></div>
+    <div class="card sk gl rv"><span class="id">S-04</span><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 22V12M3 7l9 5 9-5"/></svg></div><h3>Deploy &amp; tooling</h3><p>Shipping and maintaining.</p><div class="tags"><span class="tag">Docker</span><span class="tag">Apache</span><span class="tag">Railway</span><span class="tag">Cloudflare DNS</span><span class="tag">Git &amp; GitHub</span></div></div>
+    <div class="card sk gl rv"><span class="id">S-05</span><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></div><h3>Professional</h3><p>How I work with teams.</p><div class="tags"><span class="tag">Technical writing</span><span class="tag">Testing &amp; QA</span><span class="tag">Presenting</span><span class="tag">Arabic · English</span></div></div>
+  </div>
+</div></section>
+
+<style>
+.ps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;position:relative}
+.ps::before{content:"";position:absolute;left:8%;right:8%;top:62px;border-top:1px dashed var(--line);z-index:0}
+.pp{padding:32px;position:relative;z-index:1}
+.pp .tp{display:flex;justify-content:space-between;align-items:center;margin-bottom:34px}
+.pp .ic{width:62px;height:62px;border-radius:16px;background:var(--ac);color:var(--on);display:grid;place-items:center;transition:transform .4s}
+.pp:hover .ic{transform:rotate(-8deg) scale(1.08)}
+.pp .tp span{font:400 12px var(--mono);color:var(--mut);letter-spacing:.1em}
+.pp h3{font-size:26px;font-weight:600;margin-bottom:10px}
+.pp p{color:var(--mut);font-size:15.5px;margin-bottom:22px}
+.pp .tl2{border-top:1px dashed var(--line);padding-top:16px;font:400 12.5px/1.8 var(--mono);color:var(--ac)}
+@media(max-width:980px){.ps{grid-template-columns:1fr 1fr}.ps::before{display:none}}
+@media(max-width:560px){.ps{grid-template-columns:1fr}}
+</style>
+<section id="process"><div class="wrap">
+  <div class="sh rv"><span><b>05</b>Process</span><i>Concept → Deployment</i></div>
+  <h2 class="rv">From idea to a <em>working system</em></h2>
+  <p class="lede rv">How I take a rough concept to a web application that runs securely in production.</p>
+  <div class="ps">
+    <div class="card pp gl rv"><div class="tp"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7z"/></svg></div><span>STEP 01</span></div><h3>Plan</h3><p>Define requirements, users and the data model before any code is written.</p><div class="tl2">Requirements · ERD · Wireframes</div></div>
+    <div class="card pp gl rv"><div class="tp"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg></div><span>STEP 02</span></div><h3>Build</h3><p>Back end, database and a responsive interface, written clean and readable.</p><div class="tl2">PHP · MySQL · JavaScript</div></div>
+    <div class="card pp gl rv"><div class="tp"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/></svg></div><span>STEP 03</span></div><h3>Secure &amp; test</h3><p>Validate input, harden authentication and run structured test cases.</p><div class="tl2">OWASP · Test cases · Review</div></div>
+    <div class="card pp gl rv"><div class="tp"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></div><span>STEP 04</span></div><h3>Deploy</h3><p>Containerise, ship to production, monitor and iterate on feedback.</p><div class="tl2">Docker · Railway · Cloudflare</div></div>
+  </div>
+</div></section>
+
+<style>
+.ct{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.ct h2{font-size:clamp(40px,6vw,76px)}
+.ct .lede{margin-bottom:28px}
+.roles{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px}
+.roles .tag{border-radius:99px;padding:8px 16px;color:var(--teal);border-color:rgba(251,191,36,.3);background:rgba(251,191,36,.07)}
+.cl{display:grid;gap:14px}
+.cr{display:flex;align-items:center;gap:18px;padding:20px 24px}
+.cr .ic{width:52px;height:52px;border-radius:14px;border:1px solid var(--line);background:rgba(52,211,153,.08);display:grid;place-items:center;flex:none;color:var(--tx)}
+.cr .tx{flex:1;min-width:0}
+.cr small{display:block;font:400 12px var(--mono);color:var(--mut);letter-spacing:.06em}
+.cr b{font-weight:500;font-size:18px;display:block;overflow-wrap:anywhere}
+.cr button,.cr .go{border:1px solid var(--line);background:transparent;color:var(--tx);padding:9px 16px;border-radius:10px;font:500 13px var(--sans);cursor:pointer;transition:.2s}
+.cr button:hover{border-color:var(--ac);color:var(--ac)}
+a.cr{transition:transform .25s,border-color .25s}
+a.cr:hover{transform:translateX(6px);border-color:var(--ac)}
+.qm{padding:28px;margin-top:14px}
+.qm h4{font-size:18px;font-weight:600;display:flex;justify-content:space-between;margin-bottom:18px}
+.qm h4 span{font:400 12px var(--mono);color:var(--mut)}
+.qm input,.qm textarea{width:100%;background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--tx);font:300 15px var(--sans);margin-bottom:12px}
+[data-theme=light] .qm input,[data-theme=light] .qm textarea{background:#f3f5fb}
+.qm input:focus,.qm textarea:focus{outline:none;border-color:var(--ac)}
+.qm textarea{min-height:110px;resize:vertical}
+.qm .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.qm .btn{width:100%;justify-content:center}.qm .row:last-of-type{margin-top:2px}
+.fb{font-size:13px;color:var(--teal);margin-top:10px;min-height:20px}
+footer{position:relative;z-index:2;border-top:1px solid var(--line);padding:30px 0;margin-top:90px;color:var(--mut);font:400 13px var(--mono)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.top{position:fixed;right:26px;bottom:26px;z-index:150;width:48px;height:48px;border-radius:14px;border:1px solid var(--line);background:rgba(5,12,10,.8);backdrop-filter:blur(10px);color:var(--tx);display:grid;place-items:center;cursor:pointer;opacity:0;pointer-events:none;transition:.3s}
+[data-theme=light] .top{background:#fff}
+.top.on{opacity:1;pointer-events:auto}
+.top:hover{border-color:var(--ac);transform:translateY(-3px)}
+@media(max-width:900px){.ct{grid-template-columns:1fr}.qm .row{grid-template-columns:1fr}}
+</style>
+<section id="contact"><div class="wrap">
+  <div class="sh rv"><span><b>06</b>Contact</span><i>Open for work</i></div>
+  <div class="ct">
+    <div class="rv">
+      <h2>Let's build <em>something great.</em></h2>
+      <p class="lede">Open for work: looking for a full-time junior full-stack or application-security job. Based in Cyberjaya — happy to talk about the role and how I can contribute from day one.</p>
+      <div class="roles"><span class="tag">Full-Stack Developer</span><span class="tag">Web Developer</span><span class="tag">Junior AppSec</span><span class="tag">PHP / MySQL</span></div>
+      <div class="cta"><a class="btn pri mag" href="https://wa.me/601128377164?text=Hi%20Mousab%2C%20I%20found%20your%20portfolio." target="_blank" rel="noopener">Message on WhatsApp →</a><a class="btn mag" href="mailto:mosab20042@gmail.com">Email me</a><a class="btn mag" href="Mousab-Omer-CV.pdf" download>Download CV</a></div>
+    </div>
+    <div class="cl rv">
+      <div class="card cr gl"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div><div class="tx"><small>Email</small><b id="em">mosab20042@gmail.com</b></div><button data-copy="em">Copy</button></div>
+      <a class="card cr gl" href="https://wa.me/601128377164?text=Hi%20Mousab%2C%20I%20found%20your%20portfolio." target="_blank" rel="noopener"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 20.5l1.7-5.500A8.400 8.400 0 1 1 21 11.500z"/><path d="M9 8.500c0 3 3.500 6.500 6.500 6.500l1.200-1.500-2-1-1 .8c-1-.4-2-1.400-2.400-2.400l.8-1-1-2z"/></svg></div><div class="tx"><small>WhatsApp</small><b>+60 11-2837 7164</b></div><span class="go">↗</span></a>
+      <a class="card cr gl" href="https://github.com/2m-3ox"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3-.3 6.1-1.5 6.1-6.700a5.200 5.200 0 0 0-1.400-3.600 4.800 4.800 0 0 0-.1-3.600s-1.100-.3-3.700 1.400a12.800 12.800 0 0 0-6.800 0C6.700 1.700 5.600 2 5.600 2a4.800 4.800 0 0 0-.1 3.600A5.200 5.200 0 0 0 4.100 9.200c0 5.200 3.100 6.400 6.100 6.700a3.400 3.400 0 0 0-.9 2.600V22"/></svg></div><div class="tx"><small>GitHub</small><b>github.com/2m-3ox</b></div><span class="go">↗</span></a>
+      <a class="card cr gl" href="https://linkedin.com/in/mousab-omer-b979342a0"><div class="ic" style="font-weight:700">in</div><div class="tx"><small>LinkedIn</small><b>Mousab Omer</b></div><span class="go">↗</span></a>
+      <div class="card qm gl">
+        <h4>Send a quick message <span>~1 min</span></h4>
+        <div class="row"><input id="fn" placeholder="Your name"><input id="fc" placeholder="Company (optional)"></div>
+        <textarea id="fm" placeholder="Hi Mousab, I'd like to talk about…"></textarea>
+        <div class="row"><a class="btn pri" id="fwa" href="https://wa.me/601128377164" target="_blank" rel="noopener">Send via WhatsApp</a><a class="btn" id="fsend" href="mailto:mosab20042@gmail.com">Send via Email</a></div>
+        <div class="fb" id="fb"></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+<footer><div class="wrap"><span>© 2026 Mousab Omer · Cyberjaya, Malaysia</span><span id="clk2">--:-- MYT</span></div></footer>
+<button class="top" id="totop" aria-label="Back to top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+<script>
+(function(){
+  var rm=window.matchMedia('(prefers-reduced-motion:reduce)').matches,$=function(i){return document.getElementById(i)};
+
+  /* loader */
+  var lnm=$('lnm'),ld=$('loader');
+  'MOUSAB OMER'.split('').forEach(function(c,i){var s=document.createElement('span');s.style.setProperty('--i',i);s.textContent=c===' '?' ':c;lnm.appendChild(s)});
+  setTimeout(function(){ld.classList.add('out');setTimeout(function(){ld.style.display='none'},900)},rm?0:1900);
+
+  /* stars */
+  var cv=$('stars'),cx=cv.getContext('2d'),st=[],W,H,my=0;
+  function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;st=[];for(var i=0;i<Math.min(170,W*H/9000);i++)st.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.4+.3,p:Math.random()*6.28,s:Math.random()*.02+.005,d:Math.random()*.5+.1})}
+  rs();addEventListener('resize',rs);
+  function draw(t){cx.clearRect(0,0,W,H);st.forEach(function(s){var a=.35+.55*Math.abs(Math.sin(s.p+t*s.s*.06)),y=(s.y-my*s.d*.2+H*4)%H;cx.beginPath();cx.arc(s.x,y,s.r,0,6.28);cx.fillStyle='rgba(167,243,208,'+a+')';cx.fill()});if(!rm)requestAnimationFrame(draw)}
+  requestAnimationFrame(draw);
+
+  /* reveal */
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});
+  document.querySelectorAll('.rv').forEach(function(el,i){el.style.transitionDelay=(i%3)*80+'ms';io.observe(el)});
+
+  /* counters */
+  var co=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(!e.isIntersecting)return;co.unobserve(e.target);
+    var el=e.target,to=parseFloat(el.dataset.count),dec=+el.dataset.dec||0,suf=el.dataset.suf||'',t0=null;
+    function f(t){if(!t0)t0=t;var p=Math.min((t-t0)/1600,1),v=to*(1-Math.pow(1-p,3));el.textContent=(dec?v.toFixed(dec):Math.round(v).toLocaleString())+suf;if(p<1)requestAnimationFrame(f)}
+    rm?(el.textContent=(dec?to.toFixed(dec):to.toLocaleString())+suf):requestAnimationFrame(f);
+  })},{threshold:.6});
+  document.querySelectorAll('[data-count]').forEach(function(el){co.observe(el)});
+
+  /* typed */
+  var roles=['a full-stack web developer','a security-minded engineer','a problem solver','a fast learner'],ri=0,ci=0,del=false,ty=$('typed');
+  function type(){var w=roles[ri];if(rm){ty.textContent=roles[0];return}
+    ty.textContent=w.slice(0,ci);
+    if(!del&&ci<w.length){ci++;setTimeout(type,70)}else if(!del){del=true;setTimeout(type,1700)}
+    else if(ci>0){ci--;setTimeout(type,35)}else{del=false;ri=(ri+1)%roles.length;setTimeout(type,300)}}
+  setTimeout(type,rm?0:3200);
+
+  /* filters + counts */
+  var pj=[].slice.call(document.querySelectorAll('.pj'));
+  ['all','web','sec','data'].forEach(function(k){var n=pj.filter(function(p){return k==='all'||p.dataset.c.indexOf(k)>-1}).length;$('c-'+k).textContent=('0'+n).slice(-2)});
+  $('filters').addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;
+    this.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+    var f=b.dataset.f;pj.forEach(function(c){var show=f==='all'||c.dataset.c.indexOf(f)>-1;c.classList.toggle('hide',!show);if(show){c.classList.add('in')}});
+  });
+
+  /* glow + tilt */
+  document.querySelectorAll('.gl').forEach(function(el){
+    el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px')});
+  });
+  if(!rm)document.querySelectorAll('.pc,.st,.sk,.pp').forEach(function(el){
+    el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transition='border-color .3s';el.style.transform='perspective(1000px) rotateX('+(-y*5)+'deg) rotateY('+(x*6)+'deg) translateY(-5px)'});
+    el.addEventListener('pointerleave',function(){el.style.transition='';el.style.transform=''});
+  });
+  if(!rm)document.querySelectorAll('.mag').forEach(function(b){
+    b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.16)+'px,'+((e.clientY-r.top-r.height/2)*.25)+'px)'});
+    b.addEventListener('pointerleave',function(){b.style.transform=''});
+  });
+
+  /* scroll */
+  var tl=$('tl'),tline=$('tline'),prog=$('prog'),top=$('totop');
+  var links=[].slice.call(document.querySelectorAll('.links a')),secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+  function onS(){
+    var h=document.documentElement,p=h.scrollTop/(h.scrollHeight-h.clientHeight);my=h.scrollTop;
+    prog.style.transform='scaleX('+p+')';top.classList.toggle('on',h.scrollTop>700);
+    var r=tl.getBoundingClientRect(),vh=innerHeight;tline.style.height=Math.max(0,Math.min(r.height-10,vh*.6-r.top))+'px';
+    var cur=-1;secs.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<vh*.4)cur=i});
+    links.forEach(function(a,i){a.classList.toggle('on',i===cur)});
+  }
+  addEventListener('scroll',onS,{passive:true});onS();
+  top.addEventListener('click',function(){scrollTo({top:0,behavior:'smooth'})});
+
+  /* theme */
+  var th=$('theme');try{var sv=localStorage.getItem('th');if(sv)document.documentElement.dataset.theme=sv}catch(e){}
+  th.addEventListener('click',function(){var d=document.documentElement,n=d.dataset.theme==='dark'?'light':'dark';d.dataset.theme=n;try{localStorage.setItem('th',n)}catch(e){}});
+
+  /* copy */
+  document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){
+    var t=$(b.dataset.copy).textContent;
+    try{navigator.clipboard.writeText(t).then(function(){b.textContent='Copied ✓'},function(){b.textContent='Select it'})}catch(e){b.textContent='Select it'}
+    setTimeout(function(){b.textContent='Copy'},1800)})});
+
+  /* quick message → mailto */
+  var send=$('fsend');
+  function upd(){var n=$('fn').value,c=$('fc').value,m=$('fm').value;
+    var body=(m||'')+'\n\n— '+(n||'')+(c?' ('+c+')':'');
+    $('fwa').href='https://wa.me/601128377164?text='+encodeURIComponent('Hi Mousab, '+(m||'I found your portfolio.')+(n?' — '+n:'')+(c?' ('+c+')':''));
+    send.href='mailto:mosab20042@gmail.com?subject='+encodeURIComponent('Portfolio enquiry'+(n?' — '+n:''))+'&body='+encodeURIComponent(body)}
+  ['fn','fc','fm'].forEach(function(i){$(i).addEventListener('input',upd)});upd();
+  send.addEventListener('click',function(){var t='To: mosab20042@gmail.com\n\n'+$('fm').value+'\n\n— '+$('fn').value;try{navigator.clipboard.writeText(t)}catch(e){}$('fb').textContent='Opening your email app — message also copied to clipboard.'});
+
+  /* clock */
+  function tick(){try{var t=new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Kuala_Lumpur',hour:'2-digit',minute:'2-digit'});$('clk').textContent=t;$('clk2').textContent=t+' MYT'}catch(e){}}
+  tick();setInterval(tick,30000);
+})();
+</script>
+</body>
+</html>
